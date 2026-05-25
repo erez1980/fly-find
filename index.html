@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlyFind - מנוע חיפוש טיסות חכם</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; }
+        .hero { background: linear-gradient(135deg, #007bff, #00c6ff); color: white; padding: 60px 20px; text-align: center; }
+        .search-box { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 800px; margin: -50px auto 40px; display: flex; gap: 10px; }
+        input { flex: 1; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        button { background: #ff5722; color: white; border: none; padding: 15px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .results { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .result-card { background: white; padding: 20px; margin-bottom: 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; border-right: 5px solid #007bff; }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>לאן טסים היום?</h1>
+        <p>השוואת טיסות בזמן אמת מהאתרים המובילים בעולם</p>
+    </div>
+    
+    <div class="search-box">
+        <input type="text" id="destination" placeholder="יעד מבוקש (למשל: פריז)">
+        <button onclick="searchFlights()">חפש טיסות</button>
+    </div>
+
+    <div class="results" id="results">
+        <!-- תוצאות יופיעו כאן -->
+    </div>
+
+    <script>
+        function searchFlights() {
+            const dest = document.getElementById('destination').value;
+            const resDiv = document.getElementById('results');
+            if(!dest) return alert('נא להזין יעד');
+            
+            resDiv.innerHTML = `<div class="result-card">מחפש טיסות ל-${dest} באתרים המובילים...</div>`;
+            
+            // סימולציה של חיפוש מול אתרים פופולריים
+            setTimeout(() => {
+                resDiv.innerHTML = `
+                    <div class="result-card"><div><strong>Skyscanner</strong> - טיסה ישירה החל מ-$299</div><button>למעבר</button></div>
+                    <div class="result-card"><div><strong>Google Flights</strong> - טיסה עם עצירה החל מ-$240</div><button>למעבר</button></div>
+                    <div class="result-card"><div><strong>Kayak</strong> - מגוון חברות תעופה החל מ-$275</div><button>למעבר</button></div>
+                `;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
